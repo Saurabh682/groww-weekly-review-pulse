@@ -22,7 +22,7 @@ export const HOW_IT_WORKS_FEATURES: FeatureDetail[] = [
     category: 'note',
     badge: 'Weekly note',
     badgeVariant: 'teal',
-    summary: `A note of at most ${NOTE_FACTS.maxWords} words for each live app, written every Monday from the last ${HELP_FACTS.windowWeeks} weeks of reviews.`,
+    summary: `A note of at most ${NOTE_FACTS.maxWords} words for each live app, written when an operator starts it, from the last ${HELP_FACTS.windowWeeks} weeks of reviews.`,
     keyCapabilities: [
       `Top themes: The ${HELP_FACTS.topThemes} themes ranked highest, each with its share of reviews and its average rating.`,
       `Quotes: ${NOTE_FACTS.quotes} sentences copied word for word from ${NOTE_FACTS.quotes} different reviews, each ${NOTE_FACTS.quoteMinWords} to ${NOTE_FACTS.quoteMaxWords} words long.`,
@@ -32,7 +32,7 @@ export const HOW_IT_WORKS_FEATURES: FeatureDetail[] = [
     ],
     workflow: [
       'Collect: New reviews are stored every day.',
-      'Group: On Monday the reviews in the window are grouped into themes.',
+      'Group: When a pulse starts, the reviews in the window are grouped into themes.',
       'Write: The note is built from the top themes, quotes and actions.',
       'Check: The note must pass every check before it is published.',
       'Publish: It goes to a Google Doc and a Gmail draft.',
@@ -90,7 +90,7 @@ export const HOW_IT_WORKS_FEATURES: FeatureDetail[] = [
       'Stop or publish: A failed check stops the run and records why.',
     ],
     architecture:
-      'If the check itself fails with an error, the note counts as failed. The run history shows it, and the next Monday tries again.',
+      'If the check itself fails with an error, the note counts as failed. The run history shows it, and the next pulse tries again.',
     safetyGuardrails: ['A failed note never replaces the last published one.'],
   },
   {
@@ -168,7 +168,7 @@ export const HOW_IT_WORKS_FAQS: FaqItem[] = [
     id: 'faq-what',
     category: 'note',
     question: 'What is the Weekly Review Pulse?',
-    answer: `It reads the public Google Play and App Store reviews of up to ${HELP_FACTS.slots} apps, groups them into themes, and every Monday writes a short note for each app: the top themes, quotes from real reviews and suggested actions. The note goes to a Google Doc and a Gmail draft.`,
+    answer: `It reads the public Google Play and App Store reviews of up to ${HELP_FACTS.slots} apps, groups them into themes, and writes a short note for each app when an operator starts one: the top themes, quotes from real reviews and suggested actions. The note goes to a Google Doc and a Gmail draft.`,
     tag: 'Overview',
   },
   {

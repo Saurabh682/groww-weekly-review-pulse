@@ -14,7 +14,6 @@ export const HELP_FACTS = {
 
 export const SCHEDULE = {
   daily: { cron: '30 20 * * *', text: 'every day at 02:00 India time' },
-  pulse: { cron: '30 3 * * 1', text: 'every Monday at 09:00 India time' },
   monthly: { cron: '30 21 1 * *', text: 'on the 2nd of each month at 03:00 India time' },
 };
 
@@ -23,7 +22,7 @@ const BADGE = { badge: 'Your apps', badgeVariant: 'teal' } as const;
 const STATUS_MEANING: Record<AppStatus, string> = {
   pending_backfill: 'The app was added and its first collection has not started.',
   backfilling: 'The first collection is running. It can take up to an hour.',
-  active: 'Reviews are collected every day and a pulse is written every Monday.',
+  active: 'Reviews are collected every day. A pulse is written when an operator starts one.',
   failed: 'The last collection did not work. Collection health shows the reason, and the daily run tries again.',
   archived: 'The app no longer collects reviews. Its page and Docs stay readable.',
 };
@@ -100,7 +99,7 @@ export const LIVE_APP_FEATURES: FeatureDetail[] = [
       'Right after adding: The app waits for its first collection.',
       'First collection: It reads the recent reviews of each chosen store.',
       'First pulse: It follows the first collection when there are enough reviews.',
-      'Every week: A new pulse is written on Monday.',
+      'Next pulse: It is written when an operator starts one.',
     ],
     architecture:
       'An open page checks for news every minute while an app waits for its first result, and whenever you return to the tab. You do not need to reload it.',
@@ -117,7 +116,7 @@ export const LIVE_APP_FEATURES: FeatureDetail[] = [
     summary: 'Shows when each store was last read, which days were covered and how many reviews were new.',
     keyCapabilities: [
       `Daily: New reviews are collected ${SCHEDULE.daily.text}.`,
-      `Weekly: Pulses are written ${SCHEDULE.pulse.text}, from the last ${HELP_FACTS.windowWeeks} weeks of reviews.`,
+      `Pulses: Each one is written when an operator starts it on GitHub, from the last ${HELP_FACTS.windowWeeks} weeks of reviews.`,
       `Monthly check: Last month's reviews are read again ${SCHEDULE.monthly.text}, to fill what was missed.`,
       'New reviews: "7 of 73 read" means 73 were read and 7 were new and inside the window.',
       'Partial: The store did not deliver the start of the window, or its feed had gaps.',
@@ -166,7 +165,7 @@ export const LIVE_APP_FAQS: FaqItem[] = [
     id: 'faq-no-pulse',
     category: 'apps',
     question: 'Why does an app have no pulse yet?',
-    answer: `Its first collection has not finished, it failed, or the last ${HELP_FACTS.windowWeeks} weeks hold fewer than ${HELP_FACTS.minReviews} reviews with enough text. The app page says which. A small app can stay without a pulse for a long time; its reviews are still collected, and the count is checked again every Monday.`,
+    answer: `Its first collection has not finished, it failed, or the last ${HELP_FACTS.windowWeeks} weeks hold fewer than ${HELP_FACTS.minReviews} reviews with enough text. The app page says which. A small app can stay without a pulse for a long time; its reviews are still collected, and the count is checked again when an operator starts the next pulse.`,
     tag: 'App status',
   },
   {

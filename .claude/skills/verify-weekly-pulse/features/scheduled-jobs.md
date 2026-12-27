@@ -11,7 +11,7 @@ Plans which app gets which job, runs one job for one app, and prints a job's log
 
 ## How to get to it (user POV)
 
-- The three schedules in `.github/workflows/pulse.yml`.
+- The two schedules in `.github/workflows/pulse.yml`.
 - A manual dispatch of that workflow with `mode` and `app_key`.
 - Both run `python -m src.scheduler plan | run | show-log`, driven here.
 
@@ -22,7 +22,7 @@ Preconditions:
 - Baseline state.
 
 - **Plan daily.** `python $V cli --run $RUN --name plan-daily --env GITHUB_EVENT_NAME=schedule --env "PULSE_SCHEDULE=30 20 * * *" -- src.scheduler plan`. Exit 0, one job `groww`/`daily`, and the same list in the evidence's `github_output`.
-- **Plan weekly.** Same with `--name plan-weekly` and `PULSE_SCHEDULE=30 3 * * 1`. One job `groww`/`pulse`.
+- **Refuse the old Monday schedule.** Same with `--name plan-weekly` and `PULSE_SCHEDULE=30 3 * * 1`. Exit 2 with a message naming the unknown cron.
 - **Plan monthly.** Same with `--name plan-monthly` and `PULSE_SCHEDULE=30 21 1 * *`. One job `groww`/`reconcile`.
 - **Plan a dispatch.** `python $V cli --run $RUN --name plan-dispatch --env GITHUB_EVENT_NAME=workflow_dispatch --env PULSE_MODE=backfill --env PULSE_APP_KEY=groww -- src.scheduler plan`. One job `groww`/`backfill`.
 - **Refuse a backfill with no app.** `python $V cli --run $RUN --name plan-backfill --env GITHUB_EVENT_NAME=workflow_dispatch --env PULSE_MODE=backfill -- src.scheduler plan`. Exit 2 with a message naming `app_key`.
