@@ -233,7 +233,6 @@ CREATE TABLE publish_state (
 on:
   schedule:
     - cron: "30 20 * * *"   # daily collect
-    - cron: "30 3 * * 1"    # weekly pulse
     - cron: "30 21 1 * *"   # monthly reconcile
   workflow_dispatch:
     inputs:

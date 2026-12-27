@@ -133,7 +133,7 @@ describe('app states', () => {
   });
 
   it.each([
-    ['active', /after the next run/],
+    ['active', /first one appears here after that/],
     ['failed', /daily run tries again/],
     ['archived', /archived before its first pulse/],
   ] as const)('says what happens next when an app that is %s has no pulse', async (status, next) => {
@@ -150,8 +150,8 @@ describe('app states', () => {
     openRoute('/apps/small');
     const card = (await page().findByText('Not enough reviews yet')).parentElement!;
     expect(card).toHaveTextContent('A pulse needs 30 reviews with enough text. Small has 7 from 31 Aug 2026 to 22 Nov 2026.');
-    expect(card).toHaveTextContent('checked again every Monday');
-    expect(page().queryByText(/after the next run/)).toBeNull();
+    expect(card).toHaveTextContent('checked again when an operator starts the next pulse');
+    expect(page().queryByText(/first one appears here after that/)).toBeNull();
   });
 
   it('says when the last collection failed and keeps the last pulse', async () => {

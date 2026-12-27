@@ -4,9 +4,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 from src.store.models import AppRecord
 
 DAILY_CRON = "30 20 * * *"
-PULSE_CRON = "30 3 * * 1"
 RECONCILE_CRON = "30 21 1 * *"
-CRON_MODES: Dict[str, str] = {DAILY_CRON: "daily", PULSE_CRON: "pulse", RECONCILE_CRON: "reconcile"}
+CRON_MODES: Dict[str, str] = {DAILY_CRON: "daily", RECONCILE_CRON: "reconcile"}
 JOB_MODES = ("backfill", "daily", "pulse", "reconcile")
 SCHEDULE_EVENT = "schedule"
 DISPATCH_EVENT = "workflow_dispatch"

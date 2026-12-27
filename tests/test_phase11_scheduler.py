@@ -58,7 +58,7 @@ def swiggy(pulse_store):
     return pulse_store.for_app("swiggy")
 
 
-@pytest.mark.parametrize("cron, mode", [("30 20 * * *", "daily"), ("30 3 * * 1", "pulse"), ("30 21 1 * *", "reconcile")])
+@pytest.mark.parametrize("cron, mode", [("30 20 * * *", "daily"), ("30 21 1 * *", "reconcile")])
 def test_SCH_01_cron_to_mode(cron, mode):
     assert resolve_request("schedule", cron, "", "") == (mode, None)
 
@@ -70,7 +70,7 @@ def test_SCH_01_workflow_crons_are_exactly_the_known_crons():
 
 def test_SCH_01_unknown_cron_and_event_are_refused():
     with pytest.raises(PlanError, match="Unknown cron"):
-        resolve_request("schedule", "0 0 * * *", "", "")
+        resolve_request("schedule", "30 3 * * 1", "", "")
     with pytest.raises(PlanError, match="Unsupported event"):
         resolve_request("push", "", "daily", "")
     with pytest.raises(PlanError, match="Unknown mode"):

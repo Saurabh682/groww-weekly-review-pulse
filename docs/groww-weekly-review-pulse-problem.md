@@ -139,7 +139,7 @@ Unchanged contract: ≤250 words, top 3 themes, exactly 3 verbatim quotes, exact
 | Job | Cron (UTC) | IST |
 |---|---|---|
 | Daily collect | `30 20 * * *` | 02:00 daily |
-| Weekly pulse | `30 3 * * 1` | 09:00 Monday |
+| Weekly pulse | No schedule since 27 December 2026 | Started by an operator, because the Groww Support Desk app runs at 09:00 on Mondays |
 | Monthly reconcile | `30 21 1 * *` | 03:00 on the 2nd, covering the previous month |
 
 - **Backfill** runs through `workflow_dispatch` with an `app_key` input. The backend triggers it right after an app is confirmed. If the trigger fails, the next daily run backfills any app still marked `pending_backfill`.

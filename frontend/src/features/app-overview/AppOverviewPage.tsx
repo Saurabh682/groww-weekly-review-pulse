@@ -37,7 +37,7 @@ const HealthRail: React.FC<HealthRailProps> = ({ app, waiting }) => {
 };
 
 const NO_PULSE_YET: Record<Exclude<AppStatus, 'pending_backfill' | 'backfilling'>, string> = {
-  active: "Pulses are written every Monday. This app's first one appears here after the next run.",
+  active: "A pulse is written when an operator starts one. This app's first one appears here after that.",
   failed: 'The first pulse is written after a collection works. The daily run tries again.',
   archived: 'This app was archived before its first pulse was written.',
 };
@@ -63,7 +63,7 @@ const NoPulse: React.FC<NoPulseProps> = ({ app, latestRun }) => {
     return (
       <EmptyState headingLevel={2}
         title="Not enough reviews yet"
-        description={`A pulse needs ${min_reviews} reviews with enough text. ${app.display_name} has ${usable_reviews} from ${formatDay(window_start)} to ${formatDay(window_end)}. New reviews are collected every day, and the count is checked again every Monday.`}
+        description={`A pulse needs ${min_reviews} reviews with enough text. ${app.display_name} has ${usable_reviews} from ${formatDay(window_start)} to ${formatDay(window_end)}. New reviews are collected every day, and the count is checked again when an operator starts the next pulse.`}
       />
     );
   }
